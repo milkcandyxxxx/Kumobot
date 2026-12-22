@@ -2,12 +2,22 @@ package ping
 
 import (
 	"github.com/milkcandyxxxx/Kumobot/bot"
+	"github.com/milkcandyxxxx/Kumobot/bot/ON11"
 	"github.com/milkcandyxxxx/Kumobot/bot/rule"
 )
 
-func init() {
-	bot.OnPlugin("ping", "无", "milk", "无", "2", "false")
-	bot.OnMessage(func(ctx *bot.Ctx) {
-		ctx.ON11.Send("pong")
-	}, rule.OnCommand("ping"))
+type Ping struct {
+}
+
+func (ping Ping) Register(b *bot.Bot) {
+	p := b.OnPlugin(&bot.PluginInfo{
+		Name:     "ping",
+		Version:  "1.0.0",
+		Author:   "milk",
+		Help:     "ping",
+		Priority: 1,
+	})
+	ON11.OnMessage(p, func(ctx *ON11.Ctx) {
+		ctx.Send("pong")
+	}).OnRule(rule.OnCommand("ping"))
 }

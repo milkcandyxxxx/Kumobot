@@ -8,11 +8,12 @@ package bot
 
 import (
 	"fmt"
+	"log"
+	"sync"
+
 	"github.com/milkcandyxxxx/Kumobot/adapter"
 	"github.com/milkcandyxxxx/Kumobot/adapter/onebot11"
 	"github.com/robfig/cron/v3"
-	"log"
-	"sync"
 )
 
 // Bot bot适配器
@@ -28,6 +29,7 @@ type Bot struct {
 	ChatHistory    map[string]chan *adapter.Event // 消息历史
 	Plugins        []*PluginInfo                  // 插件列表
 	Mu             sync.RWMutex                   // 写锁
+	ChatMu         sync.Mutex                     // chat会话删除的锁
 }
 type Rule func(ctx *Ctx) bool
 

@@ -10,10 +10,11 @@ import (
 	"bytes"
 	"embed"
 	"fmt"
-	"github.com/charmbracelet/huh"
 	"os"
 	"path/filepath"
 	"text/template"
+
+	"github.com/charmbracelet/huh"
 )
 
 // 将templates/*文件下的模板文件打包进二进制文件
@@ -23,10 +24,10 @@ var templatesFS embed.FS
 
 // Info 需要注入的模板数据
 type Info struct {
-	Name           string
-	Protocol       string
-	Plugins        []string
-	ProtocolExpand string
+	Name           string   // 名称
+	Protocol       string   // 协议
+	Plugins        []string // 启用插件列表
+	ProtocolExpand string   // 使用的协议
 }
 
 var Infos Info
@@ -47,8 +48,7 @@ func main() {
 	pluginsInfo := huh.
 		NewMultiSelect[string]().
 		Title("内置插件选择").
-		Options(huh.NewOption("ping(简单的测试插件)", "ping"),
-			huh.NewOption("ping(简111的测试插件)", "ping")).
+		Options(huh.NewOption("ping(简单的测试插件)", "ping")).
 		Value(&Infos.Plugins)
 	// 注册表单
 	GUI := huh.

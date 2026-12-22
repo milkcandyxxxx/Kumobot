@@ -69,6 +69,27 @@ func OnCron(p *bot.PluginInfo, spec string, h func(ctx *CronCtx)) *bot.Responder
 	return r
 }
 
+func OnChat(p *bot.PluginInfo, h func(*Ctx)) *bot.Responder {
+	r := &bot.Responder{
+		Type: "Chat",
+		Handler: func(base *bot.Ctx) {
+			ctx := &Ctx{
+				&CronCtx{
+					Ctx:     base,
+					Adapter: base.Bot.Adapter.(*onebot11.Adapter),
+				},
+				// Ctx:     base,
+				// Adapter: base.Bot.Adapter.(*onebot11.Adapter),
+			}
+			h(ctx)
+			// 这段代码存在的意义是，Handler里需要存入的是func(bot.ctx)但是这里只有ON11的，所以只能自行将bot.ctx转化为on11.ctx
+		},
+	}
+	p.Respond = append(p.Respond, r)
+	// 写入对应插件
+	return r
+}
+
 // SendGroupMessageAt  发送群聊信息，并at回复
 func (o *CronCtx) SendGroupMessageAt(groupID string, msg string) (int64, error) {
 	// 构造at消息段
