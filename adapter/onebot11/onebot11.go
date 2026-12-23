@@ -104,7 +104,7 @@ func (a *Adapter) ReadMessage(ch chan *adapter.Event) error {
 					var oB11PrivateMessageEvent OB11PrivateMessageEvent
 					err = json.Unmarshal(message, &oB11PrivateMessageEvent)
 					event := oB11PrivateMessageEvent.ToAdapterEvent()
-					fmt.Println(event)
+					//fmt.Println(event)
 					ch <- event
 					continue
 				// 为群组
@@ -112,7 +112,7 @@ func (a *Adapter) ReadMessage(ch chan *adapter.Event) error {
 					var oB11GroupMessageEvent OB11GroupMessageEvent
 					err = json.Unmarshal(message, &oB11GroupMessageEvent)
 					event := oB11GroupMessageEvent.ToAdapterEvent()
-					fmt.Println(event)
+					//fmt.Println(event)
 					ch <- event
 					continue
 				}
@@ -185,7 +185,7 @@ func (a *Adapter) CallAction(action string, params map[string]interface{}) (adap
 	}
 	select {
 	case resp := <-ch:
-		fmt.Println("返还值", resp)
+		//fmt.Println("返还值", resp)
 		return resp, nil
 	}
 }
