@@ -8,6 +8,7 @@ package bot
 
 import (
 	"fmt"
+	"log"
 	"sort"
 
 	"github.com/milkcandyxxxx/Kumobot/adapter"
@@ -20,15 +21,16 @@ func (b *Bot) CreateChathistoryChannel(ctx *Ctx) string {
 	b.ChatHistory[GroupUserID] = make(chan *adapter.Event)
 	ctx.Ch = b.ChatHistory[GroupUserID]
 	ctx.ChatHistory = b.ChatHistory
-	fmt.Println("刚赋值的ctx", ctx.ChatHistory)
-	fmt.Println(ctx.Ch, "已经创建")
+	//fmt.Println("刚赋值的ctx", ctx.ChatHistory) 调试
+	//fmt.Println(ctx.Ch, "已经创建") 调试
+	log.Println("多轮会话创建成功")
 	return GroupUserID
 
 }
 
 // Dispatch 插件模块调度器
 func (b *Bot) Dispatch(event *adapter.Event) {
-	fmt.Println("bot中的字典", b.ChatHistory)
+	//fmt.Println("bot中的字典", b.ChatHistory) 调试
 	// 尝试取值，看有没有多轮会话在等待
 	b.ChatMu.Lock()
 	ChatHistory, ok := b.ChatHistory[fmt.Sprintf("%s%s", event.UserID, event.GroupID)]
@@ -71,6 +73,7 @@ func (b *Bot) Dispatch(event *adapter.Event) {
 						defer func() {
 							b.ChatMu.Lock()
 							delete(b.ChatHistory, chatKey) // 当前会话用完就删除
+							log.Println("多轮会话已删除")
 							b.ChatMu.Unlock()
 						}()
 

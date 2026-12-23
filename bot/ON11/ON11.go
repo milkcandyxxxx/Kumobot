@@ -7,7 +7,6 @@
 package ON11
 
 import (
-	"fmt"
 	"strconv"
 
 	"github.com/milkcandyxxxx/Kumobot/adapter/onebot11"
@@ -65,7 +64,7 @@ func OnCron(p *bot.PluginInfo, spec string, h func(ctx *CronCtx)) *bot.Responder
 		Timing: spec,
 	}
 	p.Respond = append(p.Respond, r)
-	fmt.Printf("%+v\n", r)
+	//fmt.Printf("%+v\n", r) 调试
 	return r
 }
 

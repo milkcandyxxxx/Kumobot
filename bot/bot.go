@@ -7,7 +7,6 @@
 package bot
 
 import (
-	"fmt"
 	"log"
 	"sync"
 
@@ -55,7 +54,7 @@ func (b *Bot) NewOneBot11Adapter(c adapter.Config) adapter.Adapter {
 	b.Adapter = &onebot11.Adapter{
 		AdapterInfo: info,
 	}
-	fmt.Printf("%+v", b.Adapter)
+	//fmt.Printf("%+v", b.Adapter) 调试
 	b.AdapterName = "onebot11"
 	return &onebot11.Adapter{
 		AdapterInfo: info,
@@ -82,13 +81,16 @@ func (b *Bot) Execute() {
 
 // Runbot 启动bot
 func (b *Bot) Runbot() {
+	log.Println("正在连接适配器")
 	err := b.Adapter.Connect() // 先连接
 	if err != nil {
+		log.Println("连接失败:", err)
 		return
 	}
 	go b.Adapter.ReadMessage(b.MessageChannel) // 两个协程同时进行消息读取于接收
 	go b.Execute()                             // 接收信息
 	// go b.Adapter.CheckHeartbeat(15, 10*time.Second) 心跳检查
+	log.Println("bot启动成功")
 	b.StartCron() // 注册定时任务
 }
 

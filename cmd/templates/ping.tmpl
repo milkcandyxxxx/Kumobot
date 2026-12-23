@@ -6,10 +6,10 @@ import (
 	"github.com/milkcandyxxxx/Kumobot/bot/rule"
 )
 
-type Ping struct {
+type Plugin struct {
 }
 
-func (ping Ping) Register(b *bot.Bot) {
+func (ping Plugin) Register(b *bot.Bot) {
 	p := b.OnPlugin(&bot.PluginInfo{
 		Name:     "ping",
 		Version:  "1.0.0",

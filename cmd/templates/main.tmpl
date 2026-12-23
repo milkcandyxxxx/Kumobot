@@ -8,8 +8,9 @@ import (
 	"github.com/milkcandyxxxx/Kumobot/adapter"
 	"github.com/milkcandyxxxx/Kumobot/adapter/onebot11"
 	"github.com/milkcandyxxxx/Kumobot/bot"
-	ping "github.com/milkcandyxxxx/Kumobot/plugins"
-	"github.com/milkcandyxxxx/Kumobot/plugins/quxiang"
+    {{- range .Plugins}}
+        "{{$.Name}}/plugins/{{.}}"
+    {{- end}}
 )
 
 func main() {
@@ -24,14 +25,13 @@ func main() {
 	b.SetAdapter(&onebot11.Adapter{
 		AdapterInfo: adapter.InitializeAdapterInformation("{{.Protocol}}"),
 	})
-
-	b.RegisterPlugin(ping.Ping{})
-	b.RegisterPlugin(quxiang.Plugin{})
+    {{- range .Plugins}}
+    b.RegisterPlugin({{.}}.Plugin{})
+    {{- end}}
 	b.OnEvent(func(event *adapter.Event) {
 		b.Dispatch(event)
 	})
 
 	b.Runbot()
-	log.Println("已启动")
 	select {}
 }

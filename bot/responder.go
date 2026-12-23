@@ -7,7 +7,6 @@
 package bot
 
 import (
-	"fmt"
 	"github.com/milkcandyxxxx/Kumobot/adapter"
 )
 
@@ -30,7 +29,7 @@ type Responder struct {
 
 // HandlerFlow 回调函数的执行流程，前置函数和后置函数
 func (r *Responder) HandlerFlow(ctx *Ctx) {
-	fmt.Println("传入HandlerFlow的ctx", ctx)
+	//fmt.Println("传入HandlerFlow的ctx", ctx) 调试
 	if r.Pre != nil {
 		for _, pre := range r.Pre {
 			pre(r, ctx)

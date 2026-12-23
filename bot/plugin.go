@@ -6,8 +6,6 @@
 
 package bot
 
-import "fmt"
-
 // PluginInfo 插件模块信息
 type PluginInfo struct {
 	Name      string
@@ -48,7 +46,7 @@ type Plugin interface {
 // OnRule 添加规则
 func (r *Responder) OnRule(rule ...Rule) *Responder {
 	r.Rules = rule
-	fmt.Println(r)
+	//fmt.Println(r) 调试
 	return r
 }
 

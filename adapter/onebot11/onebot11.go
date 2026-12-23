@@ -9,13 +9,14 @@ package onebot11
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/gorilla/websocket"
-	"github.com/milkcandyxxxx/Kumobot/adapter"
 	"log"
 	"net/http"
 	"net/url"
 	"strconv"
 	"time"
+
+	"github.com/gorilla/websocket"
+	"github.com/milkcandyxxxx/Kumobot/adapter"
 )
 
 // ################################ 公共方法 #####################################
@@ -70,9 +71,6 @@ func (a *Adapter) ReadMessage(ch chan *adapter.Event) error {
 
 		}
 		log.Println(string(message))
-		if err != nil {
-			log.Println("获取消息失败")
-		}
 		// 先放入万能字典，查看是事件还是动作响应
 		var check map[string]interface{}
 		err = json.Unmarshal(message, &check)
